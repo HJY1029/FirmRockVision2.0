@@ -20,11 +20,11 @@ wheels/
 .installed.cfg
 *.egg
 
-# 虚拟环境
-venv/
-env/
-ENV/
-.venv
+# 虚拟环境（如需忽略可取消注释）
+# venv/
+# env/
+# ENV/
+# .venv
 
 # IDE
 .vscode/
@@ -37,25 +37,18 @@ ENV/
 .env
 .env.local
 
-# 数据库
-*.db
-*.sqlite
-*.sqlite3
+# 数据库（如需忽略可取消注释）
+# *.db
+# *.sqlite
+# *.sqlite3
 
 # 模型文件（如果太大，可以忽略）
 # models/*.pkl
 
-# 数据文件
-*.csv
-!requirements.txt
+# 数据文件（如需忽略可取消注释）
+# *.csv
 
-# 上传文件
-uploads/*
-!uploads/.gitkeep
-
-# 报告文件
-reports/*
-!reports/.gitkeep
+# 上传文件、报告目录内容已纳入版本控制
 
 # 日志
 *.log
