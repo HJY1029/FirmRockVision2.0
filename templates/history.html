@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block page_title %}检测历史{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <div class="history-header">
+        <h2><i class="fas fa-history"></i> 检测历史记录</h2>
+        <div class="history-controls">
+            <select id="daysFilter" class="filter-select" title="时间范围">
+                <option value="">全部记录</option>
+                <option value="7">最近7天</option>
+                <option value="30">最近30天</option>
+                <option value="90">最近90天</option>
+            </select>
+            <select id="pageSizeSelect" class="filter-select" title="每页显示">
+                <option value="10">每页10条</option>
+                <option value="20" selected>每页20条</option>
+                <option value="50">每页50条</option>
+                <option value="100">每页100条</option>
+            </select>
+            <select id="typeFilter" class="filter-select" title="记录类型">
+                <option value="">全部类型</option>
+                <option value="attack">仅攻击</option>
+                <option value="normal">仅正常</option>
+            </select>
+            <select id="threatFilter" class="filter-select" title="最低威胁得分">
+                <option value="">威胁得分</option>
+                <option value="20">≥ 20</option>
+                <option value="40">≥ 40</option>
+                <option value="60">≥ 60</option>
+                <option value="80">≥ 80</option>
+            </select>
+            <select id="confidenceFilter" class="filter-select" title="最低置信度">
+                <option value="">置信度</option>
+                <option value="0.5">≥ 50%</option>
+                <option value="0.7">≥ 70%</option>
+                <option value="0.8">≥ 80%</option>
+                <option value="0.9">≥ 90%</option>
+            </select>
+            <button class="btn-refresh" onclick="refreshHistory()" title="刷新">
+                <i class="fas fa-sync-alt"></i> 刷新
+            </button>
+        </div>
+    </div>
+
+    <!-- 正在进行的任务 -->
+    <div class="active-tasks-container" id="activeTasksContainer" style="display: none;">
+        <div class="active-tasks-header">
+            <h3><i class="fas fa-spinner fa-pulse"></i> 正在进行的批量检测</h3>
+            <span class="active-tasks-count" id="activeTasksCount">0</span>
+        </div>
+        <div class="active-tasks-list" id="activeTasksList">
+            <!-- 动态填充 -->
+        </div>
+    </div>
+
+    <!-- 统计摘要 -->
+    <div class="history-stats" id="historyStats">
+        <div class="stat-item">
+            <div class="stat-value" id="totalDetections">-</div>
+            <div class="stat-label">总样本数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="attackCount">-</div>
+            <div class="stat-label">攻击流量</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="attackRate">-</div>
+            <div class="stat-label">攻击率</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="avgThreatScore">-</div>
+            <div class="stat-label">记录构成</div>
+        </div>
+    </div>
+
+    <!-- 历史记录列表 -->
+    <div class="history-list" id="historyList">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i> 加载中...
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history-batch.css') }}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
+

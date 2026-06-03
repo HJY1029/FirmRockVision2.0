@@ -1,0 +1,69 @@
+================================================================================
+Selected 30 Features
+================================================================================
+
+ 1. sttl                           (MI: 0.344546)
+ 2. sbytes                         (MI: 0.338795)
+ 3. ct_state_ttl                   (MI: 0.336944)
+ 4. sload                          (MI: 0.300517)
+ 5. smean                          (MI: 0.268547)
+ 6. dttl                           (MI: 0.242893)
+ 7. dbytes                         (MI: 0.208478)
+ 8. dmean                          (MI: 0.195523)
+ 9. dur                            (MI: 0.188525)
+10. dload                          (MI: 0.186187)
+11. dinpkt                         (MI: 0.185929)
+12. dpkts                          (MI: 0.175780)
+13. state                          (MI: 0.145208)
+14. sinpkt                         (MI: 0.127203)
+15. ct_dst_sport_ltm               (MI: 0.115539)
+16. spkts                          (MI: 0.103865)
+17. ct_src_dport_ltm               (MI: 0.102385)
+18. swin                           (MI: 0.096876)
+19. dwin                           (MI: 0.095964)
+20. ct_dst_src_ltm                 (MI: 0.095949)
+21. djit                           (MI: 0.095443)
+22. sjit                           (MI: 0.093521)
+23. ct_dst_ltm                     (MI: 0.089243)
+24. dloss                          (MI: 0.084384)
+25. ct_srv_dst                     (MI: 0.083813)
+26. ct_src_ltm                     (MI: 0.080889)
+27. sloss                          (MI: 0.079224)
+28. ct_srv_src                     (MI: 0.078220)
+29. proto                          (MI: 0.072570)
+30. dtcpb                          (MI: 0.051790)
+
+--------------------------------------------------------------------------------
+Python list format:
+SELECTED_FEATURES = [
+    'sttl',
+    'sbytes',
+    'ct_state_ttl',
+    'sload',
+    'smean',
+    'dttl',
+    'dbytes',
+    'dmean',
+    'dur',
+    'dload',
+    'dinpkt',
+    'dpkts',
+    'state',
+    'sinpkt',
+    'ct_dst_sport_ltm',
+    'spkts',
+    'ct_src_dport_ltm',
+    'swin',
+    'dwin',
+    'ct_dst_src_ltm',
+    'djit',
+    'sjit',
+    'ct_dst_ltm',
+    'dloss',
+    'ct_srv_dst',
+    'ct_src_ltm',
+    'sloss',
+    'ct_srv_src',
+    'proto',
+    'dtcpb',
+]

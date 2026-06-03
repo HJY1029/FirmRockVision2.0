@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}磐石之眼（FirmRock Vision）- 智能网络入侵检测与威胁分析系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- 侧边栏 -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-shield-alt"></i> 磐石之眼（FirmRock Vision）</h2>
+            <p class="subtitle">智能网络入侵检测系统</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/" class="nav-item {% if request.endpoint == 'index' %}active{% endif %}">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </a>
+            <a href="/detect" class="nav-item {% if request.endpoint == 'detect_page' %}active{% endif %}">
+                <i class="fas fa-search"></i>
+                <span>威胁检测</span>
+            </a>
+            <a href="/history" class="nav-item {% if request.endpoint == 'history_page' %}active{% endif %}">
+                <i class="fas fa-history"></i>
+                <span>检测历史</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <span class="status-dot {% if init_success %}online{% else %}offline{% endif %}"></span>
+                <span class="status-text">{% if init_success %}系统就绪{% else %}系统未就绪{% endif %}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" id="mainContent">
+        <!-- 顶部栏 -->
+        <header class="topbar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">{% block page_title %}首页{% endblock %}</h1>
+            <div class="topbar-right">
+                <div class="system-info">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="systemStatus">加载中...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <main class="content-area">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2025 磐石之眼（FirmRock Vision）- 智能网络入侵检测与威胁分析系统 | 基于机器学习技术</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

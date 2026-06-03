@@ -1,0 +1,19 @@
+================================================================================
+Removed Features
+================================================================================
+
+Phase 1: Useless features
+  - srcip
+  - sport
+  - dstip
+  - dsport
+  - stime
+  - ltime
+  - attack_cat
+
+Phase 2: Low variance features (threshold < 0.01)
+  - tcprtt                         (variance: 0.002057)
+  - synack                         (variance: 0.000657)
+  - ackdat                         (variance: 0.000541)
+
+Total removed: 10

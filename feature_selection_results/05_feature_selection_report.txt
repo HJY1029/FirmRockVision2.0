@@ -1,0 +1,31 @@
+================================================================================
+UNSW-NB15 Feature Selection Report
+================================================================================
+
+Configuration:
+  - Sample ratio: 10%
+  - Variance threshold: 0.01
+  - Top K features: 30
+  - Random seed: 42
+
+Feature selection pipeline:
+  Phase 1: Remove useless (7 features)
+  Phase 2: Variance filter (3 features)
+  Phase 3: Mutual information (select 30 features)
+
+Feature type statistics:
+  - Categorical: 2
+  - Binary: 0
+  - Numerical: 28
+
+Top 10 features:
+   1. sttl                      MI=0.344546 (numerical)
+   2. sbytes                    MI=0.338795 (numerical)
+   3. ct_state_ttl              MI=0.336944 (numerical)
+   4. sload                     MI=0.300517 (numerical)
+   5. smean                     MI=0.268547 (numerical)
+   6. dttl                      MI=0.242893 (numerical)
+   7. dbytes                    MI=0.208478 (numerical)
+   8. dmean                     MI=0.195523 (numerical)
+   9. dur                       MI=0.188525 (numerical)
+  10. dload                     MI=0.186187 (numerical)
